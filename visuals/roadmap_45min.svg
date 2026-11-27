@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="100%" stop-color="#161b22"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#238636"/>
+      <stop offset="100%" stop-color="#2ea043"/>
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1f6feb"/>
+      <stop offset="100%" stop-color="#58a6ff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="620" rx="24" fill="url(#bg)" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="60" y="68" fill="#f0f6fc" font-size="32" font-weight="800">Маршрут уроку: Від першого акаунта до живого сайту (45 хв)</text>
+  <text x="60" y="102" fill="#8b949e" font-size="18">11 клас • Дистанційний формат • Без термінала та без паніки</text>
+
+  <!-- Connector Line -->
+  <line x1="120" y1="250" x2="1080" y2="250" stroke="#30363d" stroke-width="6" stroke-dasharray="10,8"/>
+
+  <!-- Step 1 -->
+  <g transform="translate(50, 150)">
+    <rect width="200" height="210" rx="16" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <rect x="16" y="16" width="74" height="28" rx="14" fill="#1f6feb"/>
+    <text x="53" y="35" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">3 хв</text>
+    <circle cx="168" cy="30" r="16" fill="#21262d" stroke="#58a6ff" stroke-width="1.5"/>
+    <text x="168" y="35" fill="#58a6ff" font-size="15" font-weight="700" text-anchor="middle">1</text>
+    <text x="16" y="78" fill="#f0f6fc" font-size="19" font-weight="700">Вступ і аналогія</text>
+    <text x="16" y="108" fill="#8b949e" font-size="14">• Хмарне сховище коду</text>
+    <text x="16" y="132" fill="#8b949e" font-size="14">• Цифрове портфоліо</text>
+    <text x="16" y="156" fill="#8b949e" font-size="14">• Пошта напоготові</text>
+    <text x="16" y="190" fill="#58a6ff" font-size="13" font-weight="600">Старт: github.com</text>
+  </g>
+
+  <!-- Step 2 -->
+  <g transform="translate(275, 150)">
+    <rect width="200" height="210" rx="16" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+    <rect x="16" y="16" width="74" height="28" rx="14" fill="#8957e5"/>
+    <text x="53" y="35" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">12 хв</text>
+    <circle cx="168" cy="30" r="16" fill="#21262d" stroke="#bc8cff" stroke-width="1.5"/>
+    <text x="168" y="35" fill="#bc8cff" font-size="15" font-weight="700" text-anchor="middle">2</text>
+    <text x="16" y="78" fill="#f0f6fc" font-size="19" font-weight="700">Реєстрація</text>
+    <text x="16" y="108" fill="#8b949e" font-size="14">• Email + Password</text>
+    <text x="16" y="132" fill="#8b949e" font-size="14">• Пристойний Username</text>
+    <text x="16" y="156" fill="#8b949e" font-size="14">• Капча + 8-значний код</text>
+    <text x="16" y="190" fill="#bc8cff" font-size="13" font-weight="600">Чекпоїнт: «+» у чат</text>
+  </g>
+
+  <!-- Step 3 -->
+  <g transform="translate(500, 150)">
+    <rect width="200" height="210" rx="16" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+    <rect x="16" y="16" width="74" height="28" rx="14" fill="#238636"/>
+    <text x="53" y="35" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">10 хв</text>
+    <circle cx="168" cy="30" r="16" fill="#21262d" stroke="#3fb950" stroke-width="1.5"/>
+    <text x="168" y="35" fill="#3fb950" font-size="15" font-weight="700" text-anchor="middle">3</text>
+    <text x="16" y="78" fill="#f0f6fc" font-size="19" font-weight="700">Репозиторій</text>
+    <text x="16" y="108" fill="#8b949e" font-size="14">• Назва: my-first-site</text>
+    <text x="16" y="132" fill="#8b949e" font-size="14">• Доступ: Public</text>
+    <text x="16" y="156" fill="#3fb950" font-size="14" font-weight="700">• ☑ Add a README file!</text>
+    <text x="16" y="190" fill="#3fb950" font-size="13" font-weight="600">Create repository</text>
+  </g>
+
+  <!-- Step 4 -->
+  <g transform="translate(725, 150)">
+    <rect width="200" height="210" rx="16" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+    <rect x="16" y="16" width="74" height="28" rx="14" fill="#9e6a03"/>
+    <text x="53" y="35" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">15 хв</text>
+    <circle cx="168" cy="30" r="16" fill="#21262d" stroke="#d29922" stroke-width="1.5"/>
+    <text x="168" y="35" fill="#d29922" font-size="15" font-weight="700" text-anchor="middle">4</text>
+    <text x="16" y="78" fill="#f0f6fc" font-size="19" font-weight="700">Код і Коміти</text>
+    <text x="16" y="108" fill="#8b949e" font-size="14">• А: Upload index.html</text>
+    <text x="16" y="132" fill="#8b949e" font-size="14">• Б: Олівець → правка &lt;h1&gt;</text>
+    <text x="16" y="156" fill="#8b949e" font-size="14">• В: Історія commits</text>
+    <text x="16" y="190" fill="#d29922" font-size="13" font-weight="600">Commit = Збереження</text>
+  </g>
+
+  <!-- Step 5 -->
+  <g transform="translate(950, 150)">
+    <rect width="200" height="210" rx="16" fill="#161b22" stroke="#f78166" stroke-width="2"/>
+    <rect x="16" y="16" width="74" height="28" rx="14" fill="#bd561d"/>
+    <text x="53" y="35" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">5 хв</text>
+    <circle cx="168" cy="30" r="16" fill="#21262d" stroke="#f78166" stroke-width="1.5"/>
+    <text x="168" y="35" fill="#f78166" font-size="15" font-weight="700" text-anchor="middle">5</text>
+    <text x="16" y="78" fill="#f0f6fc" font-size="19" font-weight="700">Підсумки + ДЗ</text>
+    <text x="16" y="108" fill="#8b949e" font-size="14">• Типові помилки</text>
+    <text x="16" y="132" fill="#8b949e" font-size="14">• Здача посилання</text>
+    <text x="16" y="156" fill="#8b949e" font-size="14">• Старт веб-візитки</text>
+    <text x="16" y="190" fill="#f78166" font-size="13" font-weight="600">Без автозбереження!</text>
+  </g>
+
+  <!-- Bonus / Homework Banner -->
+  <g transform="translate(50, 405)">
+    <rect width="1100" height="165" rx="18" fill="#122117" stroke="#2ea043" stroke-width="2"/>
+    <rect x="28" y="24" width="210" height="32" rx="16" fill="url(#greenGrad)"/>
+    <text x="133" y="45" fill="#ffffff" font-size="14" font-weight="700" text-anchor="middle">МІКРОЗАВДАННЯ: ВІЗИТКА</text>
+    <text x="256" y="47" fill="#f0f6fc" font-size="22" font-weight="700">Публікація живого сайту через GitHub Pages</text>
+
+    <text x="28" y="92" fill="#c9d1d9" font-size="16">1. Онови <tspan fill="#79c0ff" font-family="Consolas, monospace">index.html</tspan> (&lt;h1&gt;, &lt;h3&gt;, &lt;p&gt;, &lt;ul&gt; з 3 сайтами)   →   2. Відкрий <tspan fill="#f0f6fc" font-weight="700">Settings ⚙ → Pages</tspan></text>
+    <text x="28" y="124" fill="#c9d1d9" font-size="16">3. У блоці <tspan fill="#f0f6fc" font-weight="700">Branch</tspan> зміни <tspan fill="#f85149">None</tspan> на <tspan fill="#3fb950" font-weight="700">main</tspan> і натисни <tspan fill="#f0f6fc" font-weight="700">Save</tspan>   →   4. За 1–2 хв отримай адресу <tspan fill="#3fb950" font-family="Consolas, monospace">https://нік.github.io/my-first-site/</tspan></text>
+    <text x="28" y="152" fill="#8b949e" font-size="14">Результат для здачі вчителю: 2 посилання — ① на репозиторій з кодом та ② на готовий живий веб-сайт.</text>
+  </g>
+</svg>

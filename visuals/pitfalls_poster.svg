@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" font-family="Segoe UI, Inter, Arial, sans-serif">
+  <rect width="1200" height="620" rx="24" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+
+  <text x="60" y="64" fill="#f0f6fc" font-size="30" font-weight="800">Швидка допомога: Типові підводні камені на GitHub</text>
+  <text x="60" y="98" fill="#8b949e" font-size="18">Пам'ятка для учня — що робити, якщо щось пішло не за планом</text>
+
+  <!-- Card 1 -->
+  <g transform="translate(60, 135)">
+    <rect width="525" height="205" rx="18" fill="#161b22" stroke="#d29922" stroke-width="2"/>
+    <text x="28" y="45" fill="#d29922" font-size="20" font-weight="800">1. Забули галочку «Add a README file»?</text>
+    <text x="28" y="80" fill="#c9d1d9" font-size="15">Замість списку файлів відкрився екран із незрозумілими</text>
+    <text x="28" y="102" fill="#c9d1d9" font-size="15">командами для термінала (git init, git push...).</text>
+    <rect x="28" y="124" width="469" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="44" y="149" fill="#3fb950" font-size="14" font-weight="700">Рішення:</text>
+    <text x="114" y="149" fill="#f0f6fc" font-size="14">Знайди у синій плашці зверху посилання</text>
+    <text x="44" y="171" fill="#58a6ff" font-size="14" font-weight="700">creating a new file або uploading an existing file!</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g transform="translate(615, 135)">
+    <rect width="525" height="205" rx="18" fill="#161b22" stroke="#f85149" stroke-width="2"/>
+    <text x="28" y="45" fill="#f85149" font-size="20" font-weight="800">2. Змінили код, але нічого не збереглося?</text>
+    <text x="28" y="80" fill="#c9d1d9" font-size="15">На відміну від Google Документів, у GitHub НЕМАЄ</text>
+    <text x="28" y="102" fill="#c9d1d9" font-size="15">автоматичного збереження під час друку.</text>
+    <rect x="28" y="124" width="469" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="44" y="149" fill="#3fb950" font-size="14" font-weight="700">Рішення:</text>
+    <text x="114" y="149" fill="#f0f6fc" font-size="14">Після кожної правки чи завантаження файлу</text>
+    <text x="44" y="171" fill="#3fb950" font-size="14" font-weight="700">обов'язково тисни зелену кнопку Commit changes!</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g transform="translate(60, 368)">
+    <rect width="525" height="205" rx="18" fill="#161b22" stroke="#bc8cff" stroke-width="2"/>
+    <text x="28" y="45" fill="#bc8cff" font-size="20" font-weight="800">3. Помилка 404 (File not found) на сайті?</text>
+    <text x="28" y="80" fill="#c9d1d9" font-size="15">Сторінка GitHub Pages не відкривається після</text>
+    <text x="28" y="102" fill="#c9d1d9" font-size="15">натискання кнопки Save.</text>
+    <rect x="28" y="124" width="469" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="44" y="149" fill="#3fb950" font-size="14" font-weight="700">Рішення:</text>
+    <text x="114" y="149" fill="#f0f6fc" font-size="14">① Зачекай 60–90 сек і натисни F5.</text>
+    <text x="44" y="171" fill="#f0f6fc" font-size="14">② Перевір назву: рівно <tspan fill="#79c0ff" font-family="Consolas, monospace" font-weight="700">index.html</tspan> (маленькими літерами!).</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g transform="translate(615, 368)">
+    <rect width="525" height="205" rx="18" fill="#161b22" stroke="#58a6ff" stroke-width="2"/>
+    <text x="28" y="45" fill="#58a6ff" font-size="20" font-weight="800">4. Старий текст на сайті / не активна Save?</text>
+    <text x="28" y="80" fill="#c9d1d9" font-size="15">Браузер запам'ятав стару версію сайту в кеші, або</text>
+    <text x="28" y="102" fill="#c9d1d9" font-size="15">кнопка Save у налаштуваннях Pages сіра.</text>
+    <rect x="28" y="124" width="469" height="58" rx="10" fill="#0d1117" stroke="#30363d"/>
+    <text x="44" y="149" fill="#3fb950" font-size="14" font-weight="700">Рішення:</text>
+    <text x="114" y="149" fill="#f0f6fc" font-size="14">① Онови без кешу: <tspan fill="#79c0ff" font-weight="700">Ctrl + Shift + R</tspan>.</text>
+    <text x="44" y="171" fill="#f0f6fc" font-size="14">② Кнопка Save оживе, коли зміниш гілку з None на <tspan fill="#3fb950" font-weight="700">main</tspan>.</text>
+  </g>
+</svg>
