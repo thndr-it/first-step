@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Моя перша веб-візитка</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+      color: #f0f6fc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      max-width: 640px;
+      width: 100%;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(46, 160, 67, 0.18);
+      color: #3fb950;
+      border: 1px solid rgba(46, 160, 67, 0.4);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      color: #ffffff;
+    }
+    h3 {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #58a6ff;
+    }
+    p {
+      line-height: 1.65;
+      color: #c9d1d9;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+    h4 {
+      margin: 0 0 12px;
+      color: #f0f6fc;
+      font-size: 16px;
+    }
+    ul {
+      margin: 0 0 24px;
+      padding-left: 20px;
+      color: #c9d1d9;
+      line-height: 1.8;
+    }
+    a {
+      color: #58a6ff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .btn {
+      display: inline-block;
+      background: #238636;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #2ea043;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">● Опубліковано на GitHub Pages</span>
+
+    <!-- 1. ЗАМІНИ НА СВОЄ ПРІЗВИЩЕ ТА ІМ'Я -->
+    <h1>Іван Петренко</h1>
+
+    <!-- 2. ПІДЗАГОЛОВОК КЛАСУ -->
+    <h3>Учень 11 класу</h3>
+
+    <!-- 3. КОРОТКИЙ АБЗАЦ ПРО СЕБЕ (2–3 речення) -->
+    <p>
+      Привіт! Я навчаюся в 11 класі та роблю свої перші кроки у веб-розробці.
+      Цікавлюся сучасними технологіями, ІТ-проєктами та цифровим дизайном.
+      Це мій перший власний сайт у хмарі GitHub!
+    </p>
+
+    <!-- 4. СПИСОК ІЗ 3 КОРИСНИХ ВЕБ-САЙТІВ ДЛЯ НАВЧАННЯ -->
+    <h4>Мої улюблені ресурси для навчання:</h4>
+    <ul>
+      <li><a href="https://prometheus.org.ua/" target="_blank">Prometheus</a> — українські онлайн-курси</li>
+      <li><a href="https://www.w3schools.com/" target="_blank">W3Schools</a> — зручний довідник з HTML та CSS</li>
+      <li><a href="https://zno.osvita.ua/" target="_blank">ЗНО-онлайн</a> — підготовка до НМТ з усіх предметів</li>
+    </ul>
+
+    <!-- 5. БОНУС (ЗА БАЖАННЯМ): ПОСИЛАННЯ НА СВІЙ ПРОФІЛЬ GITHUB АБО КАРТИНКА -->
+    <a class="btn" href="https://github.com/" target="_blank">Мій профіль на GitHub →</a>
+  </main>
+</body>
+</html>
