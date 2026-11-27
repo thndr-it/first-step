@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Від першого акаунта до власного репозиторію на GitHub — 11 клас</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      border: 0;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* =========================================================
+       NEUMORPHIC PRESENTATION SHELL (--hue: 184)
+       ========================================================= */
+    :root {
+      --hue: 184;
+      --bg: hsl(var(--hue), 10%, 90%);
+      --app-bg: hsl(var(--hue), 10%, 85%);
+      --fg: hsl(var(--hue), 66%, 22%);
+      --subtext: hsl(var(--hue), 10%, 38%);
+      --primary: hsl(var(--hue), 66%, 42%);
+      --primary-bright: hsl(var(--hue), 70%, 44%);
+      --danger: hsl(3, 90%, 55%);
+      --gradient: linear-gradient(145deg, hsl(var(--hue), 10%, 85%), hsl(var(--hue), 10%, 98%));
+      --gradient-orb: linear-gradient(145deg, hsl(var(--hue), 68%, 52%), hsl(var(--hue), 66%, 36%));
+      --ring-track: hsl(var(--hue), 10%, 78%);
+      --shadow-card:
+        -0.65em -0.65em 1.75em hsl(0, 0%, 100%),
+        0.65em 0.65em 1.75em hsl(var(--hue), 7%, 68%);
+      --shadow-btn:
+        0.65em 0.65em 1.35em hsl(var(--hue), 7%, 68%),
+        -0.65em -0.65em 1.35em hsl(0, 0%, 100%);
+      --shadow-btn-active:
+        0.35em 0.35em 0.8em hsl(var(--hue), 7%, 68%),
+        -0.35em -0.35em 0.8em hsl(0, 0%, 100%);
+      --app-shadow:
+        -1.2em -1.2em 2.8em hsl(0, 0%, 98%),
+        1.2em 1.2em 2.8em hsl(var(--hue), 8%, 68%);
+      font-size: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg: hsl(var(--hue), 10%, 10%);
+      --app-bg: hsl(var(--hue), 10%, 20%);
+      --fg: hsl(var(--hue), 66%, 94%);
+      --subtext: hsl(var(--hue), 10%, 70%);
+      --primary: hsl(var(--hue), 66%, 44%);
+      --primary-bright: hsl(var(--hue), 72%, 56%);
+      --danger: hsl(3, 90%, 65%);
+      --gradient: linear-gradient(145deg, hsl(var(--hue), 10%, 23%), hsl(var(--hue), 10%, 16%));
+      --gradient-orb: linear-gradient(145deg, hsl(var(--hue), 70%, 55%), hsl(var(--hue), 66%, 35%));
+      --ring-track: hsl(var(--hue), 10%, 28%);
+      --shadow-card:
+        -0.65em -0.65em 1.8em hsl(var(--hue), 10%, 26%),
+        0.65em 0.65em 1.8em hsl(var(--hue), 8%, 8%);
+      --shadow-btn:
+        -0.65em -0.65em 1.35em hsl(var(--hue), 10%, 26%),
+        0.65em 0.65em 1.35em hsl(var(--hue), 8%, 8%);
+      --shadow-btn-active:
+        -0.35em -0.35em 0.8em hsl(var(--hue), 10%, 26%),
+        0.35em 0.35em 0.8em hsl(var(--hue), 8%, 8%);
+      --app-shadow:
+        -1.2em -1.2em 3em hsl(var(--hue), 10%, 14%),
+        1.2em 1.2em 3.2em hsl(var(--hue), 10%, 4%);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 1em/1.55 "Nunito", "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.5em;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    button {
+      color: inherit;
+      font: inherit;
+      background: transparent;
+      cursor: pointer;
+      outline: transparent;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app__gradients {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .app {
+      background: var(--app-bg);
+      border-radius: 2.75em;
+      box-shadow: var(--app-shadow);
+      width: min(1200px, 96vw);
+      min-height: min(720px, 89vh);
+      padding: 2.2em 2.8em;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Minimal Clean Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2em;
+    }
+    .main__date {
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.82em;
+      font-weight: 800;
+      color: var(--primary-bright);
+    }
+    .header__actions {
+      display: flex;
+      gap: 0.8em;
+    }
+    .header__icon-btn {
+      width: 2.6em;
+      height: 2.6em;
+      border-radius: 0.9em;
+      background: var(--gradient);
+      box-shadow: var(--shadow-btn);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .header__icon-btn:active {
+      transform: scale(0.92);
+      box-shadow: var(--shadow-btn-active);
+    }
+
+    /* Icons & Rings */
+    .icon {
+      width: 1.35em;
+      height: 1.35em;
+      display: block;
+    }
+    .icon .no-fill {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .icon--red { color: var(--danger); }
+    .icon--red path { fill: var(--danger); }
+    .icon--teal { color: var(--primary-bright); }
+    .icon--pulse {
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 75%, 100% { transform: scale(1); }
+      35% { transform: scale(1.16); }
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+    }
+    .ring-stroke {
+      fill: none;
+      stroke: url("#ring");
+      stroke-linecap: round;
+    }
+
+    /* Slides */
+    .slides {
+      flex: 1;
+      display: flex;
+      align-items: center;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      animation: fadeSlide 0.25s ease-out;
+    }
+    .slide.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Clean Grids */
+    .split {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 2.6em;
+      align-items: center;
+    }
+    .cards-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2em;
+    }
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75em;
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.35em;
+      line-height: 1.18;
+      font-weight: 800;
+      margin-bottom: 0.45em;
+    }
+    h2 {
+      font-size: 1.85em;
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 0.55em;
+    }
+    h3 {
+      font-size: 1.2em;
+      font-weight: 800;
+      margin-bottom: 0.35em;
+    }
+    .lead {
+      font-size: 1.08em;
+      color: var(--subtext);
+      margin-bottom: 1.4em;
+      line-height: 1.55;
+    }
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.9em;
+      color: var(--primary-bright);
+      font-weight: 700;
+    }
+
+    /* Neumorphic Components */
+    .main__stat-block {
+      background: var(--gradient);
+      border-radius: 1.75em;
+      box-shadow: var(--shadow-card);
+      padding: 1.75em;
+      text-align: center;
+    }
+    .main__stat-block--left {
+      text-align: left;
+    }
+    .main__stat-graph {
+      position: relative;
+      width: 4.6em;
+      height: 4.6em;
+      margin: 0 auto 0.9em auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .orb-lg {
+      width: 13.5em;
+      height: 13.5em;
+      border-radius: 50%;
+      background: var(--gradient-orb);
+      box-shadow:
+        0 0.9em 2.4em hsla(var(--hue), 72%, 40%, 0.35),
+        inset 0 0.2em 0.6em hsla(0, 0%, 100%, 0.32);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0.5em auto;
+    }
+    .orb-lg__val {
+      font-size: 2.5em;
+      font-weight: 800;
+      line-height: 1.1;
+      margin-top: 0.15em;
+    }
+    .orb-lg__sub {
+      font-size: 0.95em;
+      opacity: 0.92;
+      margin-top: 0.2em;
+    }
+
+    .main__stat-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 1.15em;
+    }
+    .main__stat-row {
+      display: flex;
+      align-items: center;
+      gap: 1.1em;
+    }
+    .row-badge {
+      width: 3.2em;
+      height: 3.2em;
+      border-radius: 1em;
+      background: var(--gradient);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--primary-bright);
+      flex-shrink: 0;
+    }
+    .main__stat-subtext {
+      color: var(--subtext);
+      font-size: 0.95em;
+      font-weight: 400;
+      line-height: 1.45;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1.4em;
+    }
+    .footer__nav-btn {
+      background: var(--gradient);
+      border-radius: 50%;
+      box-shadow: var(--shadow-btn);
+      width: 3.1em;
+      height: 3.1em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease;
+    }
+    .footer__nav-btn:hover {
+      color: var(--primary-bright);
+    }
+    .footer__nav-btn:active {
+      box-shadow: var(--shadow-btn-active);
+      transform: scale(0.9);
+    }
+    .footer__counter {
+      font-size: 0.92em;
+      font-weight: 700;
+      color: var(--subtext);
+      letter-spacing: 0.08em;
+    }
+
+    /* =========================================================
+       1:1 AUTHENTIC ORIGINAL GITHUB PRIMER UI MOCKUPS (.gh-orig)
+       Do NOT apply neumorphism inside .gh-orig!
+       ========================================================= */
+    .gh-orig {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+      background: #ffffff;
+      color: #1f2328;
+      border-radius: 12px;
+      border: 1px solid #d0d7de;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.32);
+      text-align: left;
+      font-size: 13.5px;
+      line-height: 1.45;
+    }
+    .gh-browser-bar {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .gh-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .gh-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .gh-url {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-size: 12px;
+      color: #59636e;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .gh-topbar {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .gh-repo-path {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      color: #1f2328;
+    }
+    .gh-badge-public {
+      border: 1px solid #d0d7de;
+      color: #59636e;
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .gh-tabs {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 0 16px;
+      display: flex;
+      gap: 18px;
+      font-size: 13px;
+      color: #1f2328;
+    }
+    .gh-tab {
+      padding: 8px 2px;
+      border-bottom: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #59636e;
+    }
+    .gh-tab.is-active {
+      color: #1f2328;
+      font-weight: 600;
+      border-bottom-color: #fd8c73;
+    }
+    .gh-body {
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+    .gh-label {
+      display: block;
+      font-weight: 600;
+      font-size: 13px;
+      color: #1f2328;
+      margin-bottom: 4px;
+    }
+    .gh-input {
+      width: 100%;
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: #1f2328;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .gh-input--focus {
+      background: #ffffff;
+      border-color: #0969da;
+      box-shadow: 0 0 0 3px rgba(9, 105, 218, 0.15);
+    }
+    .gh-btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #1f883d;
+      color: #ffffff;
+      border: 1px solid rgba(31, 35, 40, 0.15);
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 1px 0 rgba(31, 35, 40, 0.1);
+    }
+    .gh-btn-default {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f6f8fa;
+      color: #1f2328;
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .gh-btn-disabled {
+      display: inline-flex;
+      align-items: center;
+      background: #eff2f5;
+      color: #8c959f;
+      border: 1px solid rgba(31, 35, 40, 0.1);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: not-allowed;
+    }
+    .gh-link {
+      color: #0969da;
+      text-decoration: none;
+    }
+    .gh-muted {
+      color: #59636e;
+      font-size: 12px;
+    }
+    .gh-box {
+      border: 1px solid #d0d7de;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .gh-box-header {
+      background: #f6f8fa;
+      border-bottom: 1px solid #d0d7de;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+    .gh-box-row {
+      padding: 8px 12px;
+      border-bottom: 1px solid #d8dee4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .gh-box-row:last-child { border-bottom: 0; }
+    .gh-callout-spot {
+      outline: 2px solid #0969da;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+    .gh-callout-warn {
+      background: #fff8c5;
+      border: 1px solid #d4a72c;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    @media (max-width: 960px) {
+      .split, .cards-2, .cards-3 { grid-template-columns: 1fr; gap: 1.5em; }
+      .app { padding: 1.5em; border-radius: 1.75em; }
+      h1 { font-size: 1.75em; }
+      h2 { font-size: 1.45em; }
+    }
+  </style>
+</head>
+<body>
+
+  <svg class="app__gradients" aria-hidden="true">
+    <defs>
+      <linearGradient id="ring" x1="1" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="hsl(184, 78%, 58%)" />
+        <stop offset="100%" stop-color="hsl(184, 66%, 38%)" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="app">
+    <!-- MINIMAL HEADER -->
+    <header class="header">
+      <div class="main__date" id="stageLabel">11 КЛАС • ОНЛАЙН-ПРАКТИКУМ</div>
+      <div class="header__actions">
+        <button class="header__icon-btn" onclick="toggleTheme()" title="Світла / Темна тема (T)">
+          <svg class="icon" viewBox="0 0 24 24"><path class="no-fill" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="header__icon-btn" onclick="toggleFullscreen()" title="На весь екран (F)">
+          <svg class="icon" viewBox="0 0 24 24"><path class="no-fill" d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- SLIDES -->
+    <main class="slides">
+
+      <!-- SLIDE 1: TITLE -->
+      <section class="slide active" data-stage="СТАРТ УРОКУ • 11 КЛАС">
+        <div class="split">
+          <div>
+            <h1>Від першого акаунта до власного репозиторію на GitHub</h1>
+            <p class="lead">
+              Без паніки та складних термінів проходимо шлях від стартової сторінки <span class="inline-code">github.com</span> до готового проєкту з власним живим веб-сайтом.
+            </p>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Дві вкладки напоготові</strong>
+                  <div class="main__stat-subtext">Відкриваємо <span class="inline-code">github.com</span> та власну пошту для коду підтвердження</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Лише браузер</strong>
+                  <div class="main__stat-subtext">Усі дії виконуємо онлайн без консолі та встановлення програм</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="main__stat-block">
+            <div class="orb-lg">
+              <svg class="icon" style="width:2.1em; height:2.1em; color:#fff;" viewBox="0 0 24 24">
+                <path class="no-fill" d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>
+              </svg>
+              <span class="orb-lg__val">GitHub</span>
+              <span class="orb-lg__sub">Перший сайт у хмарі</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: STEP 1 - ANALOGY -->
+      <section class="slide" data-stage="1. ВСТУП ТА АНАЛОГІЯ">
+        <h2>Навіщо нам акаунт на GitHub?</h2>
+        <p class="lead"><strong>GitHub</strong> — хмарна платформа, де розробники з усього світу тримають свої проєкти.</p>
+
+        <div class="cards-2">
+          <div class="main__stat-block main__stat-block--left">
+            <div class="main__stat-graph" style="margin:0 0 1em 0;">
+              <svg class="ring" viewBox="0 0 60 60">
+                <circle class="ring-track" cx="30" cy="30" r="25" stroke-width="6"/>
+                <circle class="ring-stroke" cx="30" cy="30" r="25" stroke-width="6" stroke-dasharray="157" stroke-dashoffset="35"/>
+              </svg>
+              <svg class="icon icon--teal" viewBox="0 0 24 24"><path class="no-fill" d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
+            </div>
+            <h3>Робоче хмарне сховище коду</h3>
+            <p class="main__stat-subtext">
+              Як Google Диск для програмістів: файли надійно збережені в інтернеті, а система пам'ятає кожну версію та кожну правку.
+            </p>
+          </div>
+
+          <div class="main__stat-block main__stat-block--left">
+            <div class="main__stat-graph" style="margin:0 0 1em 0;">
+              <svg class="ring" viewBox="0 0 60 60">
+                <circle class="ring-track" cx="30" cy="30" r="25" stroke-width="6"/>
+                <circle class="ring-stroke" cx="30" cy="30" r="25" stroke-width="6" stroke-dasharray="157" stroke-dashoffset="0"/>
+              </svg>
+              <svg class="icon icon--teal" viewBox="0 0 24 24"><path class="no-fill" d="M20 7h-4V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/></svg>
+            </div>
+            <h3>Публічне цифрове портфоліо</h3>
+            <p class="main__stat-subtext">
+              Ваша власна ІТ-візитівка: посилання на GitHub показують під час вступу або працевлаштування замість довгих описів у резюме.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: STEP 2A - SIGN UP FORM (ORIGINAL GITHUB UI) -->
+      <section class="slide" data-stage="2. РЕЄСТРАЦІЯ АКАУНТА">
+        <div class="split">
+          <div>
+            <h2>Реєстрація: вводимо дані</h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Кнопка Sign up</strong>
+                  <div class="main__stat-subtext">Угорі праворуч на стартовій сторінці <span class="inline-code">github.com</span></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Email та Password</strong>
+                  <div class="main__stat-subtext">Робоча пошта + пароль (мінімум 8 символів, цифра та мала літера)</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Пристойний Username</strong>
+                  <div class="main__stat-subtext">Латиниця й дефіси без пробілів: <span class="inline-code">ivan-petrenko-dev</span></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">4</div>
+                <div>
+                  <strong>Без рекламної розсилки</strong>
+                  <div class="main__stat-subtext">Не ставимо галочку (або <span class="inline-code">n</span>) біля <i>product updates</i> → <strong>Continue</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Sign Up Mockup -->
+          <div class="gh-orig">
+            <div class="gh-browser-bar">
+              <div class="gh-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+              <div class="gh-url">https://github.com/signup</div>
+            </div>
+            <div class="gh-body" style="padding: 22px 26px;">
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px;">
+                <svg width="24" height="24" viewBox="0 0 16 16" fill="#1f2328"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                <strong style="font-size:16px;">Sign up to GitHub</strong>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label class="gh-label">Email *</label>
+                <div class="gh-input" style="background:#fff;"><span>ivan.petrenko@gmail.com</span><span style="color:#1a7f37; font-weight:700;">✓</span></div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label class="gh-label">Password *</label>
+                <div class="gh-input" style="background:#fff;"><span>••••••••••••</span><span style="color:#1a7f37; font-size:12px; font-weight:600;">Strong ✓</span></div>
+                <div class="gh-muted" style="margin-top:3px;">Minimum 8 characters including a number and a lowercase letter.</div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label class="gh-label">Username *</label>
+                <div class="gh-input gh-input--focus"><span>ivan-petrenko-dev</span><span style="color:#1a7f37; font-size:12px; font-weight:600;">Available ✓</span></div>
+              </div>
+
+              <div style="margin-bottom:16px; display:flex; align-items:center; gap:8px; font-size:12.5px; color:#59636e;">
+                <span style="display:inline-block; width:14px; height:14px; border:1px solid #8c959f; border-radius:3px; background:#fff;"></span>
+                <span>Receive occasional product updates and announcements</span>
+              </div>
+
+              <div style="background:#1f2328; color:#fff; border-radius:6px; padding:9px 14px; text-align:center; font-weight:600; font-size:13.5px;">
+                Continue &rsaquo;
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: STEP 2B - VERIFY EMAIL & SKIP SURVEY -->
+      <section class="slide" data-stage="2. ПІДТВЕРДЖЕННЯ ПОШТИ">
+        <div class="split">
+          <div>
+            <h2>Підтвердження пошти та вхід</h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Капча-пазл</strong>
+                  <div class="main__stat-subtext">Проходимо просту візуальну перевірку на бота</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>8-значний код із пошти</strong>
+                  <div class="main__stat-subtext">Копіюємо числовий код із листа від GitHub у сусідній вкладці</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Пропуск опитувальника</strong>
+                  <div class="main__stat-subtext">Тиснемо внизу <span class="inline-code">Skip personalization</span> або <span class="inline-code">Continue for free</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Verification Code Screen -->
+          <div class="gh-orig">
+            <div class="gh-browser-bar">
+              <div class="gh-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+              <div class="gh-url">https://github.com/account_verifications</div>
+            </div>
+            <div class="gh-body" style="padding: 28px 24px; text-align:center;">
+              <svg width="32" height="32" viewBox="0 0 16 16" fill="#1f2328" style="margin-bottom:12px;"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              <div style="font-size:18px; font-weight:600; margin-bottom:6px;">Confirm your email address</div>
+              <div class="gh-muted" style="margin-bottom:18px;">We sent an 8-digit launch code to <strong>ivan.petrenko@gmail.com</strong></div>
+
+              <div style="display:flex; justify-content:center; gap:6px; margin-bottom:20px; font-family:ui-monospace,monospace; font-size:17px; font-weight:600;">
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #0969da; border-radius:6px;">4</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">8</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">2</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">9</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">1</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">0</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">5</span>
+                <span style="width:32px; height:40px; line-height:38px; border:1px solid #d0d7de; border-radius:6px;">7</span>
+              </div>
+
+              <div style="border-top:1px solid #d8dee4; padding-top:14px; font-size:12.5px;">
+                На наступному вікні опитування натискаємо: <span class="gh-link" style="font-weight:600;">Skip personalization &rarr;</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: STEP 3 - CREATE REPOSITORY (ORIGINAL GITHUB /NEW UI) -->
+      <section class="slide" data-stage="3. СТВОРЕННЯ ПЕРШОГО РЕПОЗИТОРІЮ">
+        <div class="split">
+          <div>
+            <h2>Створюємо перший репозиторій</h2>
+            <p class="lead" style="margin-bottom:1em;">
+              <strong>Репозиторій</strong> — це спеціальна папка в інтернеті, де житиме наш сайт. Натискаємо зелену кнопку <strong>Create repository</strong> (або <strong>+ &rarr; New repository</strong>).
+            </p>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Назва: <span class="inline-code">my-first-site</span></strong>
+                  <div class="main__stat-subtext">Латиницею без пробілів</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Доступ: <span class="inline-code">Public</span></strong>
+                  <div class="main__stat-subtext">Щоб код і сайт відкривалися за посиланням</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">
+                  <svg class="icon icon--red icon--pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </div>
+                <div>
+                  <strong>Критично: ☑ Add a README file</strong>
+                  <div class="main__stat-subtext">Обов'язково ставимо галочку, щоб не відкрився порожній екран термінала</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Create a new repository UI -->
+          <div class="gh-orig">
+            <div class="gh-browser-bar">
+              <div class="gh-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+              <div class="gh-url">https://github.com/new</div>
+            </div>
+            <div class="gh-body">
+              <div style="font-size:17px; font-weight:600; border-bottom:1px solid #d8dee4; padding-bottom:8px; margin-bottom:12px;">Create a new repository</div>
+
+              <div style="display:flex; gap:8px; align-items:flex-end; margin-bottom:10px;">
+                <div>
+                  <label class="gh-label">Owner *</label>
+                  <div class="gh-btn-default">ivan-petrenko-dev &#9662;</div>
+                </div>
+                <div style="padding-bottom:6px; font-size:16px; color:#59636e;">/</div>
+                <div style="flex:1;">
+                  <label class="gh-label">Repository name *</label>
+                  <div class="gh-input" style="background:#fff; border-color:#1a7f37;"><span>my-first-site</span><span style="color:#1a7f37; font-size:12px; font-weight:600;">&#10003; Available</span></div>
+                </div>
+              </div>
+
+              <div style="margin-bottom:12px;">
+                <label class="gh-label">Description <span class="gh-muted" style="font-weight:400;">(optional)</span></label>
+                <div class="gh-input" style="background:#fff;">Мій перший веб-сайт</div>
+              </div>
+
+              <div style="border-top:1px solid #d8dee4; border-bottom:1px solid #d8dee4; padding:10px 0; margin-bottom:12px;">
+                <div style="display:flex; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                  <input type="radio" checked style="margin-top:3px; accent-color:#0969da;">
+                  <div>
+                    <strong style="font-size:13px;">Public</strong>
+                    <div class="gh-muted">Anyone on the internet can see this repository.</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:flex-start; gap:8px; opacity:0.65;">
+                  <input type="radio" disabled style="margin-top:3px;">
+                  <div><strong style="font-size:13px;">Private</strong></div>
+                </div>
+              </div>
+
+              <div class="gh-callout-warn" style="margin-bottom:14px;">
+                <div style="display:flex; align-items:flex-start; gap:8px;">
+                  <input type="checkbox" checked style="margin-top:3px; accent-color:#0969da; width:15px; height:15px;">
+                  <div>
+                    <strong style="font-size:13px;">Add a README file</strong>
+                    <div class="gh-muted" style="color:#59636e;">This is where you can write a long description for your project.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="text-align:right;">
+                <span class="gh-btn-primary">Create repository</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: STEP 4A - UPLOAD FILE & FIRST COMMIT -->
+      <section class="slide" data-stage="4А. ЗАВАНТАЖЕННЯ ФАЙЛУ ОНЛАЙН">
+        <div class="split">
+          <div>
+            <h2>Дія А: Завантажуємо <span class="inline-code">index.html</span></h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Add file &rarr; Upload files</strong>
+                  <div class="main__stat-subtext">Над списком файлів праворуч угорі</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Перетягуємо <span class="inline-code">index.html</span></strong>
+                  <div class="main__stat-subtext">Або тиснемо <i>choose your files</i></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Commit changes (Фіксація збереження)</strong>
+                  <div class="main__stat-subtext">Пишемо короткий коментар <span class="inline-code">Додав index.html</span> і тиснемо зелену кнопку</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Upload Files UI -->
+          <div class="gh-orig">
+            <div class="gh-topbar">
+              <div class="gh-repo-path">
+                <span class="gh-link">ivan-petrenko-dev</span> / <strong class="gh-link">my-first-site</strong>
+                <span class="gh-badge-public">Public</span>
+              </div>
+              <span class="gh-btn-default gh-callout-spot">Add file &#9662; &rarr; Upload files</span>
+            </div>
+            <div class="gh-body">
+              <div style="border: 2px dashed #d0d7de; background:#f6f8fa; border-radius:6px; padding:20px; text-align:center; margin-bottom:12px;">
+                <div style="font-weight:600; margin-bottom:3px;">Drag files here to add them to your repository</div>
+                <div class="gh-muted">Or <span class="gh-link">choose your files</span></div>
+              </div>
+
+              <div class="gh-box" style="margin-bottom:14px;">
+                <div class="gh-box-row">
+                  <span>&#128196; <strong>index.html</strong></span>
+                  <span style="color:#59636e; font-size:12px;">&#10005;</span>
+                </div>
+              </div>
+
+              <div class="gh-box" style="padding:12px; background:#f6f8fa;">
+                <div style="font-weight:600; margin-bottom:6px;">Commit changes</div>
+                <div class="gh-input" style="background:#fff; margin-bottom:10px;">Додав index.html</div>
+                <span class="gh-btn-primary">Commit changes</span>
+                <span style="color:#cf222e; margin-left:10px; font-size:12.5px;">Cancel</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: STEP 4B - EDIT FILE IN BROWSER -->
+      <section class="slide" data-stage="4Б. ОНОВЛЕННЯ КОДУ НА САЙТІ">
+        <div class="split">
+          <div>
+            <h2>Дія Б: Редагуємо файл прямо на сайті</h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Відкриваємо <span class="inline-code">index.html</span></strong>
+                  <div class="main__stat-subtext">Клікаємо на назву файлу в списку репозиторію</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Іконка олівця (Edit this file)</strong>
+                  <div class="main__stat-subtext">Знаходимо праворуч над вікном із кодом</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Змінюємо заголовок <span class="inline-code">&lt;h1&gt;</span></strong>
+                  <div class="main__stat-subtext">Дописуємо прізвище &rarr; угорі праворуч тиснемо <strong>Commit changes...</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub File View / Editor UI -->
+          <div class="gh-orig">
+            <div class="gh-topbar">
+              <div style="font-size:13.5px;">
+                <span class="gh-link">my-first-site</span> / <strong>index.html</strong>
+              </div>
+              <span class="gh-btn-primary">Commit changes...</span>
+            </div>
+            <div class="gh-body">
+              <div class="gh-box">
+                <div class="gh-box-header">
+                  <div>
+                    <span style="background:#fff; border:1px solid #d0d7de; padding:3px 10px; border-radius:6px; font-weight:600;">Edit</span>
+                    <span style="padding:3px 10px; color:#59636e;">Preview</span>
+                  </div>
+                  <span class="gh-btn-default gh-callout-spot" title="Edit this file">&#9998; Edit this file</span>
+                </div>
+                <div style="padding:12px 14px; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; font-size:12.5px; line-height:1.7; background:#ffffff;">
+                  <div><span style="color:#8c959f; margin-right:12px;">14</span>&lt;body&gt;</div>
+                  <div style="background:#dafbe1; border-radius:4px;"><span style="color:#8c959f; margin-right:12px;">15</span>  &lt;<span style="color:#116329;">h1</span>&gt;<strong>Іван Петренко — Сайт учня 11 класу</strong>&lt;/<span style="color:#116329;">h1</span>&gt;</div>
+                  <div><span style="color:#8c959f; margin-right:12px;">16</span>  &lt;<span style="color:#116329;">h3</span>&gt;Учень 11 класу&lt;/<span style="color:#116329;">h3</span>&gt;</div>
+                  <div><span style="color:#8c959f; margin-right:12px;">17</span>  &lt;<span style="color:#116329;">p</span>&gt;Мій перший проєкт на GitHub.&lt;/<span style="color:#116329;">p</span>&gt;</div>
+                  <div><span style="color:#8c959f; margin-right:12px;">18</span>&lt;/body&gt;</div>
+                </div>
+              </div>
+
+              <div class="gh-muted" style="margin-top:10px;">
+                У спливаючому вікні пишемо коментар: <strong>Змінив заголовок сайту</strong> &rarr; <strong>Commit changes</strong>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: STEP 4C - COMMIT HISTORY & SUBMIT -->
+      <section class="slide" data-stage="4В. ІСТОРІЯ КОМІТІВ ТА ЗДАЧА РОБОТИ">
+        <div class="split">
+          <div>
+            <h2>Дія В: Історія <span class="inline-code">commits</span> та здача</h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>На головну сторінку сховища</strong>
+                  <div class="main__stat-subtext">Клік на назву <span class="inline-code">my-first-site</span> угорі</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Перевіряємо історію (3 Commits)</strong>
+                  <div class="main__stat-subtext">Значок годинника зі стрілкою праворуч над файлами показує кожен збережений крок</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Копіюємо посилання для здачі</strong>
+                  <div class="main__stat-subtext"><span class="inline-code">https://github.com/ваш-нік/my-first-site</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Commits List UI -->
+          <div class="gh-orig">
+            <div class="gh-browser-bar">
+              <div class="gh-dots"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i></div>
+              <div class="gh-url" style="border-color:#0969da; color:#1f2328; font-weight:600;">https://github.com/ivan-petrenko-dev/my-first-site</div>
+            </div>
+            <div class="gh-body">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <strong style="font-size:15px;">Commits</strong>
+                <span class="gh-btn-default gh-callout-spot">&#128338; 3 Commits</span>
+              </div>
+
+              <div class="gh-box">
+                <div class="gh-box-row">
+                  <div>
+                    <div style="font-weight:600;">Змінив заголовок сайту</div>
+                    <div class="gh-muted">ivan-petrenko-dev committed 1 minute ago</div>
+                  </div>
+                  <code style="background:#f6f8fa; border:1px solid #d0d7de; padding:2px 7px; border-radius:6px; font-size:12px; color:#59636e;">a84f21c</code>
+                </div>
+                <div class="gh-box-row">
+                  <div>
+                    <div style="font-weight:600;">Додав index.html</div>
+                    <div class="gh-muted">ivan-petrenko-dev committed 5 minutes ago</div>
+                  </div>
+                  <code style="background:#f6f8fa; border:1px solid #d0d7de; padding:2px 7px; border-radius:6px; font-size:12px; color:#59636e;">3c91b04</code>
+                </div>
+                <div class="gh-box-row">
+                  <div>
+                    <div style="font-weight:600;">Initial commit</div>
+                    <div class="gh-muted">ivan-petrenko-dev committed 10 minutes ago</div>
+                  </div>
+                  <code style="background:#f6f8fa; border:1px solid #d0d7de; padding:2px 7px; border-radius:6px; font-size:12px; color:#59636e;">10e7d92</code>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: STEP 5 - SUMMARY & 2 PITFALLS -->
+      <section class="slide" data-stage="5. ПІДСУМКИ УРОКУ">
+        <h2>Два важливі правила GitHub</h2>
+        <p class="lead">Про що варто пам'ятати, щоб робота завжди зберігалася без помилок.</p>
+
+        <div class="cards-2">
+          <div class="main__stat-block main__stat-block--left">
+            <div class="row-badge" style="margin-bottom:1em;">?</div>
+            <h3>Якщо забули галочку «Add a README file»</h3>
+            <p class="main__stat-subtext" style="margin-bottom:1em;">
+              Замість файлів з'явиться екран із командами для термінала. Не лякайтеся їх — просто натисніть у верхньому блоці синє посилання:
+            </p>
+            <div class="gh-orig" style="box-shadow:none; padding:10px 14px; background:#ddf4ff; border-color:#54aeff; font-size:13px;">
+              Get started by <span class="gh-link" style="text-decoration:underline; font-weight:600;">creating a new file</span> or <span class="gh-link" style="text-decoration:underline; font-weight:600;">uploading an existing file</span>.
+            </div>
+          </div>
+
+          <div class="main__stat-block main__stat-block--left">
+            <div class="row-badge" style="margin-bottom:1em;">
+              <svg class="icon icon--red icon--pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h3>У GitHub немає автозбереження</h3>
+            <p class="main__stat-subtext" style="margin-bottom:1em;">
+              Якщо відредагувати код і просто закрити вкладку, зміни зникнуть. Завжди завершуйте правку зеленою кнопкою:
+            </p>
+            <div>
+              <span class="gh-btn-primary" style="font-family:-apple-system,Segoe UI,sans-serif;">Commit changes</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: HOMEWORK - ONLINE BUSINESS CARD & CONTENT -->
+      <section class="slide" data-stage="ЗАВДАННЯ • МОЯ ПЕРША ВІЗИТКА ОНЛАЙН">
+        <div class="split">
+          <div>
+            <h2>Завдання: «Моя перша візитка онлайн»</h2>
+            <p class="lead" style="margin-bottom:1em;">
+              <strong>GitHub Pages</strong> безкоштовно перетворює репозиторій із «флешки з кодом» на справжній веб-сервер із живою адресою <span class="inline-code">ваш-нік.github.io/my-first-site/</span>.
+            </p>
+            <div class="main__stat-block main__stat-block--left" style="padding:1.35em 1.5em;">
+              <h3 style="margin-bottom:0.4em;">Здати вчителю 2 посилання:</h3>
+              <div class="main__stat-subtext">
+                1. Посилання на сам репозиторій (з кодом)<br>
+                2. Посилання на готовий працюючий сайт
+              </div>
+            </div>
+          </div>
+
+          <div class="main__stat-block main__stat-block--left">
+            <h3 style="margin-bottom:0.85em;">Що має бути у файлі <span class="inline-code">index.html</span>:</h3>
+            <div class="main__stat-rows" style="gap:0.85em;">
+              <div class="main__stat-row">
+                <div class="row-badge">h1</div>
+                <div class="main__stat-subtext"><strong>Прізвище та ім'я учня</strong></div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">h3</div>
+                <div class="main__stat-subtext">Підзаголовок <strong>«Учень / учениця 11 класу»</strong></div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">p</div>
+                <div class="main__stat-subtext"><strong>2–3 речення</strong> про себе, майбутню професію чи хобі</div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">ul</div>
+                <div class="main__stat-subtext">Список із <strong>3 корисних сайтів</strong> для навчання (+ бонус <span class="inline-code">&lt;a&gt;</span> або <span class="inline-code">&lt;img&gt;</span>)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: GITHUB PAGES SETUP (1:1 ORIGINAL GITHUB SETTINGS -> PAGES UI) -->
+      <section class="slide" data-stage="НАЛАШТУВАННЯ GITHUB PAGES">
+        <div class="split">
+          <div>
+            <h2>Вмикаємо GitHub Pages</h2>
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Перевірка імені <span class="inline-code">index.html</span></strong>
+                  <div class="main__stat-subtext">Тільки маленькими літерами без пробілів</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Settings &rarr; ліворуч Pages</strong>
+                  <div class="main__stat-subtext">Розділ <i>Code and automation</i> у бічному меню</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Branch: <span class="inline-code">None</span> &rarr; <span class="inline-code">main</span> &rarr; Save</strong>
+                  <div class="main__stat-subtext">Спробуйте перемкнути гілку прямо на макеті праворуч</div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">4</div>
+                <div>
+                  <strong>За 1–2 хвилини натискаємо F5</strong>
+                  <div class="main__stat-subtext">З'явиться плашка з готовою адресою та кнопкою <strong>Visit site</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1:1 Original GitHub Settings -> Pages Interactive Mockup -->
+          <div class="gh-orig">
+            <div class="gh-tabs">
+              <div class="gh-tab">&lt;&gt; Code</div>
+              <div class="gh-tab">Issues</div>
+              <div class="gh-tab is-active">&#9881; Settings</div>
+            </div>
+            <div style="display:grid; grid-template-columns: 132px 1fr; min-height: 295px;">
+              <!-- Left Settings Sidebar -->
+              <div style="border-right:1px solid #d0d7de; padding:12px 8px; background:#ffffff; font-size:12.5px;">
+                <div style="padding:5px 8px; color:#59636e;">General</div>
+                <div style="padding:5px 8px; color:#59636e;">Collaborators</div>
+                <div style="font-size:11px; font-weight:600; color:#59636e; padding:10px 8px 4px;">Code and automation</div>
+                <div style="padding:5px 8px; color:#59636e;">Branches</div>
+                <div style="padding:5px 8px; background:#f6f8fa; border-left:3px solid #0969da; font-weight:600; border-radius:4px;">Pages</div>
+              </div>
+
+              <!-- Pages Main Panel -->
+              <div style="padding:16px 18px;">
+                <div style="font-size:17px; font-weight:600; border-bottom:1px solid #d8dee4; padding-bottom:8px; margin-bottom:12px;">GitHub Pages</div>
+
+                <!-- Live Banner (appears after Save or shown when clicked) -->
+                <div id="ghLiveBox" style="display:none; background:#dafbe1; border:1px solid #4ac26b; border-radius:6px; padding:10px 12px; margin-bottom:12px; justify-content:space-between; align-items:center; gap:8px;">
+                  <div>
+                    <div style="font-weight:600; font-size:12.5px; color:#1a7f37;">Your site is live at</div>
+                    <span class="gh-link" style="font-size:12px; font-weight:600;">https://ivan-dev.github.io/my-first-site/</span>
+                  </div>
+                  <span class="gh-btn-default" style="background:#fff;">Visit site</span>
+                </div>
+
+                <div style="font-weight:600; font-size:14px; margin-bottom:4px;">Build and deployment</div>
+                <div class="gh-muted" style="margin-bottom:4px;">Source</div>
+                <div class="gh-btn-default" style="margin-bottom:12px;">Deploy from a branch &#9662;</div>
+
+                <div style="font-weight:600; font-size:13px; margin-bottom:4px;">Branch</div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <select id="ghBranchSelect" onchange="onGhBranchChange()" class="gh-btn-default gh-callout-spot" style="cursor:pointer; padding:5px 10px;">
+                    <option value="none">None</option>
+                    <option value="main">main</option>
+                  </select>
+                  <span id="ghRootBtn" class="gh-btn-default" style="opacity:0.5;">/ (root) &#9662;</span>
+                  <button id="ghSaveBtn" onclick="onGhSaveClick()" disabled class="gh-btn-disabled">Save</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: GITHUB PAGES PITFALLS -->
+      <section class="slide" data-stage="ПІДВОДНІ КАМЕНІ GITHUB PAGES">
+        <h2>Типові підводні камені під час публікації</h2>
+        <p class="lead">Три швидкі підказки, якщо сторінка відкрилася не з першої спроби.</p>
+
+        <div class="cards-3">
+          <div class="main__stat-block">
+            <div class="main__stat-graph">
+              <svg class="ring" viewBox="0 0 60 60">
+                <circle class="ring-track" cx="30" cy="30" r="25" stroke-width="6"/>
+                <circle class="ring-stroke" cx="30" cy="30" r="25" stroke-width="6" stroke-dasharray="157" stroke-dashoffset="40"/>
+              </svg>
+              <strong style="color:var(--primary-bright);">404</strong>
+            </div>
+            <h3>Помилка 404</h3>
+            <p class="main__stat-subtext">
+              Минуло менше 60–90 секунд (зачекайте й натисніть <span class="inline-code">F5</span>) або головний файл названо не <span class="inline-code">index.html</span> малими літерами.
+            </p>
+          </div>
+
+          <div class="main__stat-block">
+            <div class="main__stat-graph">
+              <svg class="ring" viewBox="0 0 60 60">
+                <circle class="ring-track" cx="30" cy="30" r="25" stroke-width="6"/>
+                <circle class="ring-stroke" cx="30" cy="30" r="25" stroke-width="6" stroke-dasharray="157" stroke-dashoffset="20"/>
+              </svg>
+              <svg class="icon icon--teal" viewBox="0 0 24 24"><path class="no-fill" d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+            </div>
+            <h3>Старий текст на сайті</h3>
+            <p class="main__stat-subtext">
+              Браузер показує збережену копію з кешу. Затисніть <span class="inline-code">Ctrl + Shift + R</span> для оновлення сторінки без кешу.
+            </p>
+          </div>
+
+          <div class="main__stat-block">
+            <div class="main__stat-graph">
+              <svg class="ring" viewBox="0 0 60 60">
+                <circle class="ring-track" cx="30" cy="30" r="25" stroke-width="6"/>
+                <circle class="ring-stroke" cx="30" cy="30" r="25" stroke-width="6" stroke-dasharray="157" stroke-dashoffset="0"/>
+              </svg>
+              <svg class="icon icon--red icon--pulse" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            </div>
+            <h3>Кнопка Save сіра</h3>
+            <p class="main__stat-subtext">
+              Кнопка <span class="inline-code">Save</span> вмикається лише тоді, коли у списку <i>Branch</i> змінюють значення <span class="inline-code">None</span> на гілку <span class="inline-code">main</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: FINAL STUDENT TASK (GEMINI + GITHUB PAGES + CLASSROOM) -->
+      <section class="slide" data-stage="ПІДСУМКОВЕ ЗАВДАННЯ ДЛЯ УЧНІВ">
+        <div class="split">
+          <div>
+            <h2>Самостійне завдання</h2>
+            <p class="lead" style="margin-bottom:1.1em;">
+              Створіть власну сучасну веб-візитку за допомогою ШІ та опублікуйте її в інтернеті.
+            </p>
+
+            <div class="main__stat-rows">
+              <div class="main__stat-row">
+                <div class="row-badge">1</div>
+                <div>
+                  <strong>Згенеруйте файли візитки через Gemini</strong>
+                  <div class="main__stat-subtext">Попросіть створити красиву сторінку про вас з головним файлом <span class="inline-code">index.html</span></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">2</div>
+                <div>
+                  <strong>Завантажте у створений репозиторій</strong>
+                  <div class="main__stat-subtext"><span class="inline-code">Add file &rarr; Upload files</span> та зафіксуйте кнопкою <span class="inline-code">Commit changes</span></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">3</div>
+                <div>
+                  <strong>Увімкніть хостинг GitHub Pages</strong>
+                  <div class="main__stat-subtext"><span class="inline-code">Settings &rarr; Pages &rarr; Branch: main &rarr; Save</span></div>
+                </div>
+              </div>
+              <div class="main__stat-row">
+                <div class="row-badge">4</div>
+                <div>
+                  <strong>Надішліть посилання у Google Classroom</strong>
+                  <div class="main__stat-subtext">Прикріпіть посилання на репозиторій з кодом та на готовий живий сайт</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="main__stat-block main__stat-block--left">
+            <div class="main__date" style="margin-bottom:0.75em;">ІДЕЯ ЗАПИТУ ДО GEMINI</div>
+            <p style="font-size:1.05em; line-height:1.6; margin-bottom:1.4em;">
+              «Створи сучасний односторінковий сайт-візитку у файлі <span class="inline-code">index.html</span> (можна додати <span class="inline-code">style.css</span>) для учня 11 класу: ім'я, коротко про мої інтереси та 3 улюблені сайти для навчання».
+            </p>
+
+            <div style="border-top: 1px solid var(--ring-track); padding-top: 1.15em;">
+              <strong style="display:block; margin-bottom:0.35em;">Результат у Google Classroom:</strong>
+              <div class="main__stat-subtext">
+                1. <span class="inline-code">github.com/ваш-нік/my-first-site</span><br>
+                2. <span class="inline-code">ваш-нік.github.io/my-first-site/</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- MINIMAL CIRCULAR NEUMORPHIC FOOTER -->
+    <footer class="footer">
+      <button class="footer__nav-btn" onclick="prevSlide()" title="Попередній слайд (←)">
+        <svg class="icon" viewBox="0 0 24 24"><path class="no-fill" d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <div class="footer__counter" id="slideCounter">1 / 13</div>
+
+      <button class="footer__nav-btn" onclick="nextSlide()" title="Наступний слайд (→ або Пробіл)">
+        <svg class="icon" viewBox="0 0 24 24"><path class="no-fill" d="M9 18l6-6-6-6"/></svg>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const slideCounter = document.getElementById('slideCounter');
+    const stageLabel = document.getElementById('stageLabel');
+    let current = 0;
+
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= slides.length) return;
+      slides[current].classList.remove('active');
+      current = idx;
+      slides[current].classList.add('active');
+      slideCounter.textContent = `${current + 1} / ${slides.length}`;
+      stageLabel.textContent = slides[current].dataset.stage || '';
+    }
+
+    function nextSlide() { goToSlide(current + 1); }
+    function prevSlide() { goToSlide(current - 1); }
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen();
+      }
+    }
+
+    // Authentic GitHub Pages interactive demo on Slide 11
+    function onGhBranchChange() {
+      const val = document.getElementById('ghBranchSelect').value;
+      const saveBtn = document.getElementById('ghSaveBtn');
+      const rootBtn = document.getElementById('ghRootBtn');
+      const liveBox = document.getElementById('ghLiveBox');
+      liveBox.style.display = 'none';
+
+      if (val === 'main') {
+        saveBtn.disabled = false;
+        saveBtn.className = 'gh-btn-default';
+        saveBtn.style.fontWeight = '600';
+        saveBtn.style.cursor = 'pointer';
+        rootBtn.style.opacity = '1';
+      } else {
+        saveBtn.disabled = true;
+        saveBtn.className = 'gh-btn-disabled';
+        saveBtn.style.cursor = 'not-allowed';
+        rootBtn.style.opacity = '0.5';
+      }
+    }
+
+    function onGhSaveClick() {
+      document.getElementById('ghLiveBox').style.display = 'flex';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT') return;
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
+      if (e.key === 't' || e.key === 'T') toggleTheme();
+      if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+    });
+  </script>
+</body>
+</html>

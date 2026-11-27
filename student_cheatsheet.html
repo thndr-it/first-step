@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шпаргалка учня: Перший репозиторій та сайт на GitHub Pages</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #f6f8fa;
+      color: #1f2328;
+      line-height: 1.55;
+    }
+    .page {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d0d7de;
+      border-radius: 16px;
+      padding: 36px 40px;
+      box-shadow: 0 8px 24px rgba(31, 35, 40, 0.06);
+    }
+    header {
+      border-bottom: 2px solid #d0d7de;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    h1 { margin: 0 0 6px; font-size: 26px; color: #0969da; }
+    .subtitle { margin: 0; color: #59636e; font-size: 15px; }
+    .pill {
+      background: #dafbe1;
+      color: #1a7f37;
+      border: 1px solid #4ac26b;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    h2 {
+      font-size: 19px;
+      margin: 26px 0 12px;
+      padding-left: 12px;
+      border-left: 4px solid #1f883d;
+      color: #1f2328;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .step-card {
+      background: #f6f8fa;
+      border: 1px solid #d0d7de;
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      background: #0969da;
+      color: #fff;
+      font-weight: 700;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    code {
+      background: #eff1f3;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      color: #cf222e;
+    }
+    .btn-green {
+      background: #1f883d;
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .code-template {
+      background: #0d1117;
+      color: #e6edf3;
+      padding: 16px 20px;
+      border-radius: 12px;
+      font-family: Consolas, monospace;
+      font-size: 13.5px;
+      overflow-x: auto;
+      line-height: 1.6;
+    }
+    .warn-box {
+      background: #fff8c5;
+      border: 1px solid #d4a72c;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 16px;
+      font-size: 14.5px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #d0d7de;
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #f6f8fa; }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .page { border: none; box-shadow: none; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div>
+        <h1>Шпаргалка учня: Мій перший сайт на GitHub</h1>
+        <p class="subtitle">11 клас • Від реєстрації до живого посилання GitHub Pages за 4 прості кроки</p>
+      </div>
+      <span class="pill">Збережи або роздрукуй (Ctrl + P)</span>
+    </header>
+
+    <h2>Частина 1. Швидка пам'ятка по роботі з репозиторієм</h2>
+    <div class="grid">
+      <div class="step-card">
+        <span class="step-num">Крок 1 • Репозиторій</span>
+        <div>Тисни <span class="btn-green">Create repository</span> → назва <code>my-first-site</code> → доступ <b>Public</b> → обов'язково постав прапорець <b>☑ Add a README file</b>!</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Крок 2 • Завантаження</span>
+        <div>Кнопка <b>Add file → Upload files</b> → перетягни файл <code>index.html</code> → внизу напиши коментар і натисни <span class="btn-green">Commit changes</span>.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">Крок 3 • Редагування</span>
+        <div>Відкрий файл → натисни <b>іконку олівця ✏️</b> праворуч → внеси правки → натисни <span class="btn-green">Commit changes...</span> угорі праворуч.</div>
+      </div>
+    </div>
+
+    <h2>Частина 2. Завдання «Моя перша візитка онлайн» (шаблон index.html)</h2>
+    <p>Перевір, щоб головний файл називався <b>рівно <code>index.html</code></b> (тільки маленькими літерами, без пробілів!) і містив такі блоки:</p>
+    <pre class="code-template">&lt;!DOCTYPE html&gt;
+&lt;html lang="uk"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Візитка учня&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Прізвище та Ім'я&lt;/h1&gt;
+  &lt;h3&gt;Учень / учениця 11 класу&lt;/h3&gt;
+  &lt;p&gt;2–3 речення про себе, майбутню професію чи улюблене хобі.&lt;/p&gt;
+
+  &lt;h4&gt;Корисні сайти для навчання:&lt;/h4&gt;
+  &lt;ul&gt;
+    &lt;li&gt;&lt;a href="https://prometheus.org.ua/"&gt;Prometheus&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="https://www.w3schools.com/"&gt;W3Schools&lt;/a&gt;&lt;/li&gt;
+    &lt;li&gt;&lt;a href="https://zno.osvita.ua/"&gt;ЗНО-онлайн&lt;/a&gt;&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+
+    <h2>Частина 3. Як увімкнути безкоштовний хостинг GitHub Pages</h2>
+    <div class="grid">
+      <div class="step-card">
+        <span class="step-num">1. Settings ⚙️</span>
+        <div>Відкрий свій репозиторій <code>my-first-site</code> і натисни вкладку <b>Settings</b> (шестерня у верхньому меню).</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2. Розділ Pages</span>
+        <div>У лівому боковому меню знайди блок <i>Code and automation</i> та клікни на пункт <b>Pages</b>.</div>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3. Branch: main → Save</span>
+        <div>Під написом <b>Branch</b> замість <code>None</code> вибери гілку <b><code>main</code></b> (папку залиш <code>/(root)</code>) і натисни <b>Save</b>.</div>
+      </div>
+    </div>
+
+    <div class="warn-box">
+      ⏱️ <b>Зачекай 1–2 хвилини</b> та онови сторінку клавішею <b>F5</b>. Зверху з'явиться плашка:<br>
+      <code>Your site is live at https://ваш-нік.github.io/my-first-site/</code><br>
+      <b>Надішли вчителю ОБИДВА посилання:</b> ① на репозиторій з кодом та ② на живий сайт!
+    </div>
+
+    <h2>Швидке вирішення проблем (Без паніки!)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Що сталося?</th>
+          <th>Чому так буває і як виправити за 10 секунд</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>Помилка 404</b> при відкритті сайту</td>
+          <td>Минуло менше 90 секунд після Save (натисни <code>F5</code> трохи пізніше) або файл названо не <code>index.html</code> (не можна <code>Index.html</code> чи <code>site.html</code>).</td>
+        </tr>
+        <tr>
+          <td>Сайт показує <b>старий текст</b></td>
+          <td>Браузер закешував сторінку. Натисни комбінацію <b><code>Ctrl + Shift + R</code></b> для оновлення без кешу.</td>
+        </tr>
+        <tr>
+          <td>Кнопка <b>Save не натискається</b></td>
+          <td>Спочатку обов'язково зміни значення у випадаючому списку <i>Branch</i> із <code>None</code> на <b><code>main</code></b>.</td>
+        </tr>
+        <tr>
+          <td>Зміни в коді <b>зникли</b></td>
+          <td>У GitHub немає автозбереження! Завжди тисни зелену кнопку <span class="btn-green">Commit changes</span>.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>
